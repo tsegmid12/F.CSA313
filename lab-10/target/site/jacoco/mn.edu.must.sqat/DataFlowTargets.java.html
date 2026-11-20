@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang="en"><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>DataFlowTargets.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">lab10-dataflow</a> &gt; <a href="index.source.html" class="el_package">mn.edu.must.sqat</a> &gt; <span class="el_source">DataFlowTargets.java</span></div><h1>DataFlowTargets.java</h1><pre class="source lang-java linenums">package mn.edu.must.sqat;
+
+/**
+ * Лаб 10-ын өгөгдлийн урсгалын анализын бай хоёр функц.
+ * АНХААР: Кодыг ӨӨРЧЛӨХГҮЙ — мөрийн дугаарууд DU хүснэгтэд ашиглагдана.
+ */
+<span class="nc" id="L7">public class DataFlowTargets {</span>
+
+    /**
+     * Хамгийн их ерөнхий хуваагч (Лекц 10-ын жишээ).
+     * gcd(12, 8) = 4, gcd(7, 0) = 7, gcd(0, 5) = 5.
+     */
+    public static int gcd(int x, int y) {
+        int tmp;
+<span class="fc bfc" id="L15" title="All 2 branches covered.">        while (y != 0) {</span>
+<span class="fc" id="L16">            tmp = x % y;</span>
+<span class="fc" id="L17">            x = y;</span>
+<span class="fc" id="L18">            y = tmp;</span>
+        }
+<span class="fc" id="L20">        return x;</span>
+    }
+
+    /**
+     * Ирцийн урамшууллын оноо.
+     * attendance: өдөр бүрийн ирц (0 = тасалсан, &gt;0 = ирсэн).
+     * threshold: урамшуулал авахад шаардагдах ирсэн өдрийн доод тоо.
+     * Дүрэм: ирсэн өдрийн тоо &gt;= threshold бол 5 оноо;
+     *        дараалсан ирцийн хамгийн урт цуваа &gt;= 5 бол НЭМЖ 3 оноо.
+     * bonus(null, k) болон threshold &lt; 0 үед IllegalArgumentException.
+     */
+    public static int bonus(int[] attendance, int threshold) {
+<span class="fc bfc" id="L32" title="All 4 branches covered.">        if (attendance == null || threshold &lt; 0) {</span>
+<span class="fc" id="L33">            throw new IllegalArgumentException(&quot;Буруу оролт&quot;);</span>
+        }
+<span class="fc" id="L35">        int present = 0;</span>
+<span class="fc" id="L36">        int streak = 0;</span>
+<span class="fc" id="L37">        int best = 0;</span>
+<span class="fc bfc" id="L38" title="All 2 branches covered.">        for (int a : attendance) {</span>
+<span class="fc bfc" id="L39" title="All 2 branches covered.">            if (a &gt; 0) {</span>
+<span class="fc" id="L40">                present = present + 1;</span>
+<span class="fc" id="L41">                streak = streak + 1;</span>
+<span class="fc bfc" id="L42" title="All 2 branches covered.">                if (streak &gt; best) {</span>
+<span class="fc" id="L43">                    best = streak;</span>
+                }
+            } else {
+<span class="fc" id="L46">                streak = 0;</span>
+            }
+        }
+<span class="fc" id="L49">        int score = 0;</span>
+<span class="fc bfc" id="L50" title="All 2 branches covered.">        if (present &gt;= threshold) {</span>
+<span class="fc" id="L51">            score = 5;</span>
+        }
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        if (best &gt;= 5) {</span>
+<span class="fc" id="L54">            score = score + 3;</span>
+        }
+<span class="fc" id="L56">        return score;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.12.202403310830</span></div></body></html>

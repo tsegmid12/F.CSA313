@@ -1,0 +1,25 @@
+[33m59ba9b2[m[33m ([m[1;36mHEAD[m[33m)[m HEAD@{Fri Nov 20 15:16:04 2026}: commit: delete cfg-bonus from docs
+[33m8c64df8[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m refs/remotes/origin/main@{Fri Nov 20 15:12:16 2026}: fetch: fast-forward
+[33mdcdc6a0[m refs/remotes/origin/main@{Fri Nov 20 15:11:29 2026}: update by push
+[33mdcdc6a0[m HEAD@{Fri Nov 20 15:11:03 2026}: commit: update
+[33m5644be0[m HEAD@{Fri Nov 20 15:06:23 2026}: pull --rebase origin main (start): checkout 5644be08f345c9f2a9f4a4adce425be722c6d448
+[33mb17e0f8[m[33m ([m[1;32mmain[m[33m)[m refs/heads/main@{Fri Nov 20 15:04:43 2026}: commit: Correct cfg bonus
+[33mb17e0f8[m[33m ([m[1;32mmain[m[33m)[m HEAD@{Fri Nov 20 15:04:43 2026}: commit: Correct cfg bonus
+[33m5644be0[m refs/remotes/origin/main@{Fri Nov 20 14:58:06 2026}: fetch: fast-forward
+[33m480f562[m refs/remotes/origin/main@{Fri Nov 20 14:51:00 2026}: fetch: fast-forward
+[33m2019bb3[m[33m ([m[1;31morigin/backup-before-rollback-2026-11-20[m[33m)[m refs/remotes/origin/backup-before-rollback-2026-11-20@{Fri Nov 20 13:56:38 2026}: fetch: storing head
+[33meabd436[m refs/remotes/origin/main@{Fri Nov 20 13:56:38 2026}: fetch: forced-update
+[33m2019bb3[m[33m ([m[1;31morigin/backup-before-rollback-2026-11-20[m[33m)[m refs/remotes/origin/main@{Fri Nov 20 13:21:35 2026}: update by push
+[33m2019bb3[m[33m ([m[1;31morigin/backup-before-rollback-2026-11-20[m[33m)[m refs/heads/main@{Fri Nov 20 13:21:29 2026}: commit: readme add name and code
+[33m2019bb3[m[33m ([m[1;31morigin/backup-before-rollback-2026-11-20[m[33m)[m HEAD@{Fri Nov 20 13:21:29 2026}: commit: readme add name and code
+[33mf4acd80[m refs/heads/main@{Fri Nov 20 13:20:46 2026}: pull origin main: Fast-forward
+[33mf4acd80[m refs/remotes/origin/main@{Fri Nov 20 13:20:46 2026}: pull origin main: fast-forward
+[33mf4acd80[m HEAD@{Fri Nov 20 13:20:46 2026}: pull origin main: Fast-forward
+[33m2269549[m refs/remotes/origin/main@{Fri Nov 20 13:16:04 2026}: update by push
+[33m2269549[m refs/heads/main@{Fri Nov 20 13:15:51 2026}: rebase (finish): refs/heads/main onto 697b47a390f1624c2c25785d6884110adad2852d
+[33m2269549[m HEAD@{Fri Nov 20 13:15:51 2026}: rebase (finish): returning to refs/heads/main
+[33m2269549[m HEAD@{Fri Nov 20 13:15:51 2026}: rebase (continue): Update lab results and project files
+[33m08742f7[m HEAD@{Fri Nov 20 13:15:22 2026}: rebase (pick): Clarify killed definitions in bonus DU table
+[33m80689f9[m HEAD@{Fri Nov 20 13:15:22 2026}: rebase (pick): fixed lab 10
+[33m697b47a[m HEAD@{Fri Nov 20 13:15:22 2026}: rebase (start): checkout origin/main
+[33m70f0f50[m refs/heads/main@{Fri Nov 20 13:14:16 2026}: commit: Update lab results and project files
