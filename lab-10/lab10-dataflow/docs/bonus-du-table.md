@@ -4,7 +4,7 @@
 
 | Variable | Definition | Use | Kind | Def-clear path (source lines) | Test IDs |
 |---|---|---|---|---|---|
-| attendance | 31 | 32 | p-use T/F | 31→32(T/F) | T4,T5 |
+| attendance | 31 | 32 | p-use T/F | 31→32(T/F) | T4,T5,T6,T7 |
 | attendance | 31 | 38 | p-use T/F | 31→32(F)→35→36→37→38(T/F) | T6,T7 |
 | threshold | 31 | 32 | p-use T/F | 31→32(T/F), with non-null attendance | T5,T6,T7 |
 | threshold | 31 | 50 | p-use T/F | 31→32(F)→35→36→37→38(F)→49→50(T/F) | T13,T14 |

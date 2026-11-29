@@ -234,7 +234,7 @@ public class BonusTest {
     @Test
     @DisplayName("DUPairs-T26: streak def@46->use@41 and best def@37->use@42 TRUE (after reset) [streak reset scenario]")
     void DU_streakReset_bestZero_newStreak_greaterThanBest() {
-        // attendance=[0,1], threshold=0
+        // attendance=[0,1], threshold=1
         // iter1: a=0 => streak=0 (def@46); iter2: a=1>0 => streak=0+1=1(def@41), 1>0=best => best=1(def@43)
         // Covers: streak def@46->use@41 (the value 0 is used in streak+1)
         //         best def@37->use@42 TRUE (0 from def@37 used in comparison, TRUE)
