@@ -49,7 +49,7 @@ OS name: "linux", version: "7.0.0-1019-azure", arch: "amd64", family: "unix"
 
 ## A. GCD — all-DU-pairs
 
-GCD-ийн бүх reachable DU хосыг доор болон `docs/gcd-du-table.md`-д жагсаав. Assignment statement-ийн зүүн тал нь definition болохоос use биш гэдгийг тооцсон. Тухайлбал `x = y` мөрөнд `y` уншигдаж `x` тодорхойлогдоно; өмнөх `x`-ийн use үүсэхгүй. `y = tmp` мөрөнд `tmp` уншигдаж `y` тодорхойлогдоно; өмнөх `y`-ийн use үүсэхгүй. G1–G6 тестүүд loop skip, loop true/false, loop-carried definition болон return замуудыг хамарна.
+GCD-ийн бүх reachable DU хосыг доор болон `docs/gcd-du-table.md`-д жагсаав. Assignment statement-ийн зүүн тал нь definition болохоос use биш гэдгийг тооцсон. Тухайлбал `x = y` мөрөнд `y` уншигдаж `x` тодорхойлогдоно; өмнөх `x`-ийн use үүсэхгүй. `y = tmp` мөрөнд `tmp` уншигдаж `y` тодорхойлогдоно; өмнөх `y`-ийн use үүсэхгүй. G1–G6 нь `GcdTest.java`-ийн `@DisplayName` дахь тестийн ID бөгөөд loop skip, loop true/false, loop-carried definition болон return замуудыг хамарна.
 
 ## B. Bonus — def/use болон all-defs
 
@@ -104,6 +104,8 @@ M3 нь dead definition тул runtime assertion түүнийг илрүүлэх
 
 Final suite-ийн branch coverage **16/16 = 100%**. Line coverage нь **23/24**; үлдсэн нэг missed line нь ашиглагддаггүй default constructor. Шинэ Maven log-ууд JaCoCo 0.8.16 ашигласан бөгөөд `BUILD SUCCESS`-ээр төгссөн.
 
+Branch coverage 100% болсон ч дан branch хэмжилт бүх DU хосыг батлахгүй. Жишээ нь line 42-ын T салааг эхний эерэг өдөр `best@37→use@42(T)` хосоор хамруулж болно; давталтын дараагийн эерэг өдөрт үүсэх `best@43→use@42(T)` хос огт гараагүй байсан ч тухайн T ирмэг хамрагдсан хэвээр байна. JaCoCo branch coverage нь T/F ирмэгийг л тоолдог тул нэг use-д хүрч буй өөр definition-үүдийг ялгахгүй. Одоогийн all-DU-pairs багц энэ хосыг `BonusTest.DU_best_def43_use42` (T16) тестээр шалгадаг.
+
 ## JaCoCo болон дахин давтагдах шалгалт
 
 `pom.xml` дахь JaCoCo 0.8.16 нь coverage тайлан үүсгэнэ. GitHub Actions workflow `.github/workflows/lab10-dataflow.yml` нь:
@@ -141,23 +143,23 @@ Source: `src/main/java/mn/edu/must/sqat/DataFlowTargets.java`.
 
 For a use at a statement, only variables read on the right-hand side or in the predicate are uses. An assignment target is a definition, not a use.
 
-| Variable | Def line | Use line | Kind | Test ID | Def-clear path |
+| Variable | Def line | Use line | Kind | Test method | Def-clear path |
 |---|---:|---:|---|---|---|
-| x | 13 | 16 | c-use | G2,G6 | entry x to modulo |
-| x | 13 | 20 | c-use | G1 | loop skipped, return x |
-| x | 17 | 16 | c-use | G3,G5 | x assigned from y, then used by next modulo |
-| x | 17 | 20 | c-use | G4 | final x assignment to return |
-| y | 13 | 15 | p-use T | G2 | entry y to loop predicate true |
-| y | 13 | 15 | p-use F | G1 | entry y to loop predicate false |
-| y | 13 | 16 | c-use | G2 | entry y to modulo |
-| y | 13 | 17 | c-use | G2 | entry y read as RHS of x=y |
-| y | 18 | 15 | p-use T | G3 | updated y to next loop predicate true |
-| y | 18 | 15 | p-use F | G4 | updated y to loop exit predicate false |
-| y | 18 | 16 | c-use | G3 | updated y to next modulo |
-| y | 18 | 17 | c-use | G3 | updated y read as RHS of x=y |
-| tmp | 16 | 18 | c-use | G2,G3 | modulo result to y=tmp |
+| x | 13 | 16 | c-use | DU_x_def13_use16_and_y_def13_use15_16_17_oneIteration, DU_x0_entry | 13→15(T)→16 |
+| x | 13 | 20 | c-use | DU_x_def13_use20_skipLoop | 13→15(F)→20 |
+| x | 17 | 16 | c-use | DU_tmp_def16_use18_and_y_def18_uses_multiIteration, DU_x_def17_use16_repeatedIterations | 17→18→15(T)→16 |
+| x | 17 | 20 | c-use | DU_y_def18_use15_FALSE_and_x_def17_use20_lastIter | 17→18→15(F)→20 |
+| y | 13 | 15 | p-use T | DU_x_def13_use16_and_y_def13_use15_16_17_oneIteration | 13→15 |
+| y | 13 | 15 | p-use F | DU_x_def13_use20_skipLoop | 13→15 |
+| y | 13 | 16 | c-use | DU_x_def13_use16_and_y_def13_use15_16_17_oneIteration | 13→15(T)→16 |
+| y | 13 | 17 | c-use | DU_x_def13_use16_and_y_def13_use15_16_17_oneIteration | 13→15(T)→16→17 |
+| y | 18 | 15 | p-use T | DU_tmp_def16_use18_and_y_def18_uses_multiIteration | 18→15 |
+| y | 18 | 15 | p-use F | DU_y_def18_use15_FALSE_and_x_def17_use20_lastIter | 18→15 |
+| y | 18 | 16 | c-use | DU_tmp_def16_use18_and_y_def18_uses_multiIteration | 18→15(T)→16 |
+| y | 18 | 17 | c-use | DU_tmp_def16_use18_and_y_def18_uses_multiIteration | 18→15(T)→16→17 |
+| tmp | 16 | 18 | c-use | DU_x_def13_use16_and_y_def13_use15_16_17_oneIteration, DU_tmp_def16_use18_and_y_def18_uses_multiIteration | 16→17→18 |
 
-There is no `x@13 -> use@17`: line 17 reads `y`, not `x`. There is no `y -> use@18`: line 18 reads `tmp` and defines `y`; its left-hand side is not a use. Similarly, `x@17 -> use@17` is not a DU pair because line 17 does not read x. All listed pairs are feasible and def-clear.
+There is no `x@13 → use@17`: line 17 reads `y`, not `x`. There is no `y → use@18`: line 18 reads `tmp` and defines `y`; its left-hand side is not a use. Similarly, `x@17 → use@17` is not a DU pair because line 17 does not read x. All listed pairs are feasible and def-clear.
 
 
 ---
@@ -217,30 +219,31 @@ There is no `x@13 -> use@17`: line 17 reads `y`, not `x`. There is no `y -> use@
 
 `T1`–`T2` are the minimum all-defs tests. `T4` onward are targeted all-DU-pairs tests. Source line numbers refer to `DataFlowTargets.java`; a predicate pair is listed separately for its true and false edge.
 
-| Variable | Definition | Reachable use(s) | Kill / path condition | Test IDs |
-|---|---|---|---|---|
-| attendance | 31 parameter | 32 p-use T/F | null check at line 32; throw terminates invalid path | T4,T5 |
-| attendance | 31 parameter | 38 loop p-use T/F | empty vs non-empty array | T6,T7 |
-| threshold | 31 parameter | 32 p-use T/F | negative check; null attendance short-circuits threshold use | T5,T6,T7 |
-| threshold | 31 parameter | 50 p-use T/F | threshold compared after loop | T13,T14 |
-| present | 35 init | 40 c-use | first positive attendance reads init before redefining | T1,T2,T10 |
-| present | 35 init | 50 p-use T/F | empty loop preserves initial zero until threshold check | T6 |
-| present | 40 increment | 40 c-use | next positive day reads previous count before redefining | T10 |
-| present | 40 increment | 50 p-use T/F | final count compared with threshold | T11,T12 |
-| streak | 36 init | 41 c-use | first positive day reads initial streak | T1,T2,T22 |
-| streak | 41 increment | 41 c-use | next consecutive positive day reads previous streak | T1,T2,T22 |
-| streak | 41 increment | 42 p-use T/F | streak compared with best | T23,T24 |
-| streak | 46 reset | 41 c-use | next positive day reads reset value in `streak+1`, then redefines it | T8,T9,T26 |
-| best | 37 init | 42 p-use T | first positive day has streak 1 > initial best 0 | T1,T2,T26 |
-| best | 37 init | 53 p-use F | if no positive attendance occurs, best remains 0 | T15 |
-| best | 43 update | 42 p-use T/F | later reset can make a new streak no greater than saved best | T16,T24 |
-| best | 43 update | 53 p-use T/F | best may be below 5 after reset or at least 5 after long streak | T8,T17 |
-| a | 38 foreach element | 39 p-use T/F | current element is tested for positive/zero | T18,T19 |
-| score | 49 init | 54 c-use | base score branch skipped, streak bonus branch taken | T2,T17 |
-| score | 49 init | 56 c-use | both score-changing branches skipped | T21 |
-| score | 51 base score | 54 c-use | streak bonus adds 3 to base score | T20 |
-| score | 51 base score | 56 c-use | streak bonus branch skipped | T25 |
-| score | 54 streak bonus | 56 c-use | final score returned without another definition | T1,T2,T17,T20 |
+| Variable | Definition | Use | Kind | Def-clear path (source lines) | Test IDs |
+|---|---|---|---|---|---|
+| attendance | 31 | 32 | p-use T/F | 31→32(T/F) | T4,T5 |
+| attendance | 31 | 38 | p-use T/F | 31→32(F)→35→36→37→38(T/F) | T6,T7 |
+| threshold | 31 | 32 | p-use T/F | 31→32(T/F), with non-null attendance | T5,T6,T7 |
+| threshold | 31 | 50 | p-use T/F | 31→32(F)→35→36→37→38(F)→49→50(T/F) | T13,T14 |
+| present | 35 | 40 | c-use | def-clear: 35→36→37→38(T)→39(T)→40 | T1,T2,T10 |
+| present | 35 | 50 | p-use T/F | 35→36→37→38(F)→49→50(T/F) | T6 |
+| present | 40 | 40 | c-use | 40→41→42(T)→43→38(T)→39(T)→40 | T10 |
+| present | 40 | 50 | p-use T/F | 40→41→42(T)→43→38(F)→49→50(T/F) | T11,T12 |
+| streak | 36 | 41 | c-use | def-clear: 36→37→38(T)→39(T)→40→41 | T1,T2,T22 |
+| streak | 41 | 41 | c-use | 41→42(T)→43→38(T)→39(T)→40→41 | T1,T2,T22 |
+| streak | 41 | 42 | p-use T/F | 41→42(T/F) | T23,T24 |
+| streak | 41 | 43 | c-use | 41→42(T)→43 | T1,T2,T16 |
+| streak | 46 | 41 | c-use | 46→38(T)→39(T)→40→41 | T8,T9,T26 |
+| best | 37 | 42 | p-use T | 37→38(T)→39(T)→40→41→42(T) | T1,T2,T26 |
+| best | 37 | 53 | p-use F | 37→38(T)→39(F)→46→38(F)→49→50(T)→51→53(F) | T15 |
+| best | 43 | 42 | p-use T/F | 43→38(T)→39(T)→40→41→42(T/F) | T16,T24 |
+| best | 43 | 53 | p-use T/F | 43→38(F)→49→50(F)→53(T/F) | T8,T17 |
+| a | 38 | 39 | p-use T/F | 38(T)→39(T/F) | T18,T19 |
+| score | 49 | 54 | c-use | def-clear: 49→50(F)→53(T)→54 | T2,T17 |
+| score | 49 | 56 | c-use | def-clear: 49→50(F)→53(F)→56 | T21 |
+| score | 51 | 54 | c-use | def-clear: 51→53(T)→54 | T20 |
+| score | 51 | 56 | c-use | def-clear: 51→53(F)→56 | T25 |
+| score | 54 | 56 | c-use | def-clear: 54→56 | T1,T2,T17,T20 |
 
 ## Minimum all-defs argument
 

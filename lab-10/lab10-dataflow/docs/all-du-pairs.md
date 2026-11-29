@@ -1,6 +1,6 @@
 # All-DU-pairs phase
 
-The all-DU-pairs phase is separate from the two-test all-defs minimum set. The targeted tests are `DU_*` methods in `BonusTest` (23 tests) and `G1`–`G6` in `GcdTest` (6 tests), for **29 tests total**.
+The all-DU-pairs phase is separate from the two-test all-defs minimum set. The targeted tests are `DU_*` methods in `BonusTest` (23 tests) and G1-G6, the IDs in `GcdTest`'s `@DisplayName` annotations (6 tests), for **29 tests total**.
 
 They cover predicate uses on true and false edges, c-uses after redefinitions, loop-carried definitions, validation throw paths, and empty versus non-empty iteration paths. The complete pair tables and infeasible-pair explanations are:
 
